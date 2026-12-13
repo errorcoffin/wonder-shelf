@@ -1,0 +1,280 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-figtree);
+  --font-mono: var(--font-figtree);
+  --font-display: var(--font-cormorant);
+  --font-chinese: var(--font-noto-serif-tc), var(--font-cormorant), serif;
+  --font-heading: var(--font-cormorant);
+  --color-paper: var(--paper);
+  --color-paper-line: var(--paper-line);
+  --color-paper-rule: var(--paper-rule);
+  --color-ink: var(--ink);
+  --color-wood: var(--wood);
+  --color-wood-deep: var(--wood-deep);
+  --color-wood-edge: var(--wood-edge);
+  --color-gold: var(--gold);
+  --color-rose: var(--rose);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background: #f2f7fb;
+  --foreground: #243040;
+  --paper: #f2f7fb;
+  --paper-line: #9ec7e6;
+  --paper-rule: #7eb3dc;
+  --ink: #243040;
+  --wood: #6b3e28;
+  --wood-deep: #3d2215;
+  --wood-edge: #24140c;
+  --gold: #c6a15b;
+  --rose: #7eb3dc;
+  --card: #ffffff;
+  --card-foreground: #243040;
+  --popover: #ffffff;
+  --popover-foreground: #243040;
+  --primary: #3d2215;
+  --primary-foreground: #f7f0e4;
+  --secondary: #e4eef6;
+  --secondary-foreground: #243040;
+  --muted: #e4eef6;
+  --muted-foreground: #5f7080;
+  --accent: #e4eef6;
+  --accent-foreground: #243040;
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: color-mix(in srgb, #243040 14%, transparent);
+  --input: color-mix(in srgb, #243040 14%, transparent);
+  --ring: #7eb3dc;
+  --radius: 0.2rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--rose) 28%, transparent);
+  }
+}
+
+/* Alice harlequin diamonds via SVG tile */
+.wonder-stage {
+  background-color: #f2f7fb;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.55), transparent 55%),
+    url("/diamond.svg");
+  background-size: auto, 72px 72px;
+  background-position: center, 0 0;
+  background-repeat: no-repeat, repeat;
+}
+
+.eu-bookshelf {
+  background:
+    linear-gradient(180deg, rgba(198, 161, 91, 0.25), transparent 22%),
+    repeating-linear-gradient(
+      90deg,
+      #5a3220 0 12px,
+      #6b3e28 12px 24px,
+      #4a2818 24px 36px
+    );
+  border: 2px solid #c6a15b;
+  box-shadow:
+    inset 0 0 0 1px rgba(198, 161, 91, 0.35),
+    0 0 0 4px #2a170f,
+    0 28px 60px rgba(40, 22, 12, 0.45);
+}
+
+.eu-bookshelf-inner {
+  background:
+    radial-gradient(ellipse at 50% 12%, rgba(198, 161, 91, 0.1), transparent 50%),
+    linear-gradient(180deg, #1a110d 0%, #0e0a08 100%);
+  box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.7);
+}
+
+.eu-cornice {
+  background:
+    linear-gradient(180deg, #c6a15b 0%, #9a7640 45%, #6b4d28 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 236, 190, 0.55),
+    0 4px 0 #2a170f;
+}
+
+.eu-plank {
+  background:
+    linear-gradient(180deg, #a56a3d 0%, #6e4024 55%, #4a2a18 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 220, 180, 0.28),
+    0 10px 18px rgba(0, 0, 0, 0.35);
+}
+
+.eu-book {
+  transition:
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 280ms ease,
+    filter 280ms ease;
+  box-shadow:
+    inset -4px 0 0 rgba(255, 255, 255, 0.08),
+    inset 4px 0 0 rgba(0, 0, 0, 0.25),
+    inset 0 10px 0 rgba(198, 161, 91, 0.35),
+    inset 0 -10px 0 rgba(198, 161, 91, 0.28),
+    3px 6px 12px rgba(20, 10, 5, 0.35);
+}
+
+.eu-book:hover,
+.eu-book:focus-visible {
+  transform: translateY(-16px) rotate(-1.2deg);
+  filter: brightness(1.06);
+  box-shadow:
+    inset -4px 0 0 rgba(255, 255, 255, 0.1),
+    inset 4px 0 0 rgba(0, 0, 0, 0.28),
+    inset 0 10px 0 rgba(198, 161, 91, 0.45),
+    inset 0 -10px 0 rgba(198, 161, 91, 0.35),
+    8px 18px 26px rgba(20, 10, 5, 0.4);
+}
+
+.eu-book:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0.35;
+    transform: translateY(0.6rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shelf-in {
+  from {
+    opacity: 0.55;
+    transform: translateY(0.75rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-rise {
+  animation: rise-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-rise-delay {
+  animation: rise-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+.animate-shelf {
+  animation: shelf-in 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise,
+  .animate-rise-delay,
+  .animate-shelf,
+  .eu-book {
+    animation: none;
+    transition: none;
+  }
+
+  .eu-book:hover,
+  .eu-book:focus-visible {
+    transform: none;
+  }
+}
+
+/* Logo loading intro → homepage handoff */
+.logo-intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  opacity: 1;
+  transition: opacity 0.55s cubic-bezier(0.22, 0.8, 0.28, 1);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.55), transparent 55%),
+    url("/diamond.svg"),
+    #f2f7fb;
+  background-size: auto, 72px 72px, auto;
+  background-position: center, 0 0, 0 0;
+  background-repeat: no-repeat, repeat, no-repeat;
+}
+
+.logo-intro-overlay--out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.home-reveal {
+  opacity: 0;
+  transform: translateY(1.75rem);
+  will-change: opacity, transform;
+}
+
+.home-reveal--in {
+  animation: home-rise 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes home-rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.75rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-reveal,
+  .home-reveal--in {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  .logo-intro-overlay {
+    transition: none;
+  }
+}

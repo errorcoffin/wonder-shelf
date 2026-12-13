@@ -1,0 +1,535 @@
+:root {
+  --ink: #141414;
+  --ink-soft: #2a2a2a;
+  --metal: #1b1b1b;
+  --stage-glow: rgba(255, 255, 255, 0.38);
+  --ease-out-soft: cubic-bezier(0.22, 0.8, 0.28, 1);
+  --ease-hand: cubic-bezier(0.4, 0.05, 0.2, 1);
+  --ease-cup: cubic-bezier(0.22, 1.35, 0.36, 1);
+}
+
+@property --wipe {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* fullscreen host — lattice comes from .logo-intro-overlay so fade keeps one pattern */
+.almost-six-logo {
+  font-family: var(--font-figtree), Manrope, sans-serif;
+  color: var(--ink);
+  background: transparent;
+  overflow: hidden;
+  height: 100%;
+}
+
+.page {
+  min-height: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.stage {
+  width: min(100%, 36rem);
+  aspect-ratio: 1 / 1.05;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.stage::before {
+  content: '';
+  position: absolute;
+  width: min(78%, 18rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--stage-glow) 0%, transparent 70%);
+  filter: blur(8px);
+  animation: glow-in 2s var(--ease-out-soft) both;
+}
+
+.scene {
+  position: relative;
+  width: min(92%, 28rem);
+  aspect-ratio: 220 / 260;
+  isolation: isolate;
+}
+
+.epilogue {
+  position: absolute;
+  z-index: 4;
+  left: 8%;
+  bottom: 1.5%;
+  margin: 0;
+  max-width: 48%;
+  font-family: Manrope, sans-serif;
+  font-size: clamp(0.78rem, 2.5vw, 0.98rem);
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+  color: var(--ink);
+  opacity: 0;
+  /* With cup/key: saucer-in & key-appear both start at 2.85s */
+  animation: epilogue-in 1.1s var(--ease-out-soft) 2.85s forwards;
+  pointer-events: none;
+}
+
+.watch-wipe {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  --wipe: 0;
+  -webkit-mask-image: conic-gradient(
+    from calc(0deg - (var(--wipe) * 1deg)) at 50% 57.5%,
+    #000 0deg,
+    #000 calc(var(--wipe) * 1deg),
+    transparent calc(var(--wipe) * 1deg),
+    transparent 360deg
+  );
+  mask-image: conic-gradient(
+    from calc(0deg - (var(--wipe) * 1deg)) at 50% 57.5%,
+    #000 0deg,
+    #000 calc(var(--wipe) * 1deg),
+    transparent calc(var(--wipe) * 1deg),
+    transparent 360deg
+  );
+  animation: wipe-ccw 1.55s var(--ease-out-soft) 0.12s forwards;
+}
+
+.watch {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.watch__metal {
+  fill: var(--metal);
+  stroke: var(--metal);
+}
+
+.watch__case-outer {
+  fill: var(--ink);
+}
+
+.watch__case-mid {
+  fill: #2f2f2f;
+  stroke: #555;
+  stroke-width: 1.5;
+}
+
+.watch__dial {
+  fill: url(#dialShade);
+}
+
+.watch__dial-rim {
+  stroke: var(--ink);
+}
+
+.watch__ticks line {
+  stroke: var(--ink);
+  stroke-linecap: round;
+}
+
+.watch__numerals text {
+  fill: var(--ink);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.watch__hub {
+  fill: var(--ink);
+}
+
+.watch__hub-core {
+  fill: #f4f4f0;
+}
+
+.watch__glass {
+  stroke: rgba(255, 255, 255, 0.55);
+  opacity: 0.7;
+}
+
+.hand {
+  transform-box: view-box;
+  transform-origin: 50% 57.692%;
+}
+
+.hand rect {
+  fill: var(--ink);
+}
+
+.hand--hour {
+  transform: rotate(179.5deg);
+  animation: hour-to-six 0.55s var(--ease-hand) 2.05s forwards;
+}
+
+.hand--minute {
+  transform: rotate(354deg);
+  animation: minute-tick 0.7s var(--ease-hand) 2.05s forwards;
+}
+
+/* —— Tea: top-left after clock —— */
+.tea {
+  position: absolute;
+  z-index: 3;
+  left: -2%;
+  top: 8%;
+  width: 38%;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.12));
+}
+
+.tea__svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.tea__saucer,
+.tea__saucer-ring,
+.tea__saucer-inner,
+.tea__scallop {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.85);
+  animation: saucer-in 0.35s var(--ease-out-soft) 2.85s forwards;
+}
+
+.tea__saucer {
+  fill: #f4f3ef;
+  stroke: var(--ink);
+  stroke-width: 2.3;
+}
+
+.tea__saucer-ring,
+.tea__saucer-inner,
+.tea__scallop path {
+  stroke: var(--ink);
+  stroke-width: 1.25;
+  stroke-linecap: round;
+}
+
+.tea__cup {
+  opacity: 0;
+  /* Start: handle down (left low), cup tilted up-right */
+  transform: translateY(-3.6rem) rotate(-38deg);
+  transform-box: fill-box;
+  transform-origin: 50% 95%;
+  animation: cup-drop 1.55s cubic-bezier(0.33, 0.55, 0.3, 1) 3.15s forwards;
+}
+
+.tea__cup-body,
+.tea__cup-rim,
+.tea__foot,
+.tea__stem {
+  fill: #f7f7f4;
+  stroke: var(--ink);
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+}
+
+.tea__cup-open {
+  fill: #e8e6df;
+  stroke: var(--ink);
+  stroke-width: 1.3;
+}
+
+.tea__band {
+  stroke: var(--ink);
+  stroke-width: 1.35;
+  stroke-linecap: round;
+  opacity: 0.85;
+}
+
+.tea__motif,
+.tea__heart {
+  fill: var(--ink);
+  stroke: none;
+}
+
+.tea__handle {
+  stroke: var(--ink);
+  stroke-width: 2.55;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* —— Key: bottom-right after clock —— */
+.key {
+  position: absolute;
+  z-index: 0;
+  right: -4%;
+  bottom: 2%;
+  width: 22%;
+  opacity: 0;
+  pointer-events: none;
+  animation: key-appear 0.2s linear 2.85s forwards;
+}
+
+.key__svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.key__pivot {
+  transform-box: view-box;
+  /* Pivot from the top eyelet */
+  transform-origin: 50% 8.2%;
+  transform: rotate(0deg);
+  animation: key-sway 1.7s ease-in-out 2.9s forwards;
+}
+
+.key__eye,
+.key__scroll,
+.key__bulb,
+.key__shaft,
+.key__tip,
+.key__bit {
+  fill: #f7f7f4;
+  stroke: var(--ink);
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+}
+
+.key__eye-hole {
+  fill: #ebe8e1;
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.key__groove {
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+@keyframes wipe-ccw {
+  from {
+    --wipe: 0;
+  }
+  to {
+    --wipe: 360;
+  }
+}
+
+@keyframes minute-tick {
+  0% {
+    transform: rotate(354deg);
+  }
+  70% {
+    transform: rotate(362deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes hour-to-six {
+  from {
+    transform: rotate(179.5deg);
+  }
+  to {
+    transform: rotate(180deg);
+  }
+}
+
+@keyframes saucer-in {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* 1) handle-down / tilt-up land → 2) flip handle-up / tilt-down bounce → 3) settle flat */
+@keyframes cup-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-3.6rem) rotate(-38deg);
+  }
+  8% {
+    opacity: 1;
+    transform: translateY(-2.6rem) rotate(-36deg);
+  }
+  /* Phase 1: land handle-down, cup tilted up */
+  36% {
+    opacity: 1;
+    transform: translateY(0.1rem) rotate(-34deg);
+  }
+  42% {
+    transform: translateY(0.05rem) rotate(-28deg);
+  }
+  /* Phase 2: rotate to handle-up / tilt-down + quick bounce */
+  52% {
+    transform: translateY(-0.85rem) rotate(34deg);
+  }
+  60% {
+    transform: translateY(0.35rem) rotate(28deg);
+  }
+  68% {
+    transform: translateY(-0.4rem) rotate(16deg);
+  }
+  76% {
+    transform: translateY(0.18rem) rotate(8deg);
+  }
+  /* Phase 3: settle flat */
+  88% {
+    transform: translateY(-0.04rem) rotate(2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+@keyframes key-appear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* 3 diminishing left-right swings, then rest */
+@keyframes key-sway {
+  0% {
+    transform: rotate(0deg);
+  }
+  12% {
+    transform: rotate(18deg);
+  }
+  24% {
+    transform: rotate(-16deg);
+  }
+  36% {
+    transform: rotate(11deg);
+  }
+  48% {
+    transform: rotate(-9deg);
+  }
+  60% {
+    transform: rotate(5deg);
+  }
+  72% {
+    transform: rotate(-3deg);
+  }
+  84% {
+    transform: rotate(1.2deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes glow-in {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes epilogue-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.35rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 480px) {
+  .page {
+    padding: 1rem 1rem 1.25rem;
+  }
+
+  .scene {
+    width: min(92%, 19rem);
+  }
+
+  .tea {
+    width: 40%;
+    left: -4%;
+    top: 6%;
+  }
+
+  .key {
+    width: 24%;
+    right: -6%;
+    bottom: 1%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage::before,
+  .watch-wipe,
+  .hand--hour,
+  .hand--minute,
+  .tea__saucer,
+  .tea__saucer-ring,
+  .tea__saucer-inner,
+  .tea__scallop,
+  .tea__cup,
+  .key,
+  .key__pivot,
+  .epilogue {
+    animation: none !important;
+  }
+
+  .watch-wipe {
+    --wipe: 360;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .hand--hour {
+    transform: rotate(180deg);
+  }
+
+  .hand--minute {
+    transform: rotate(360deg);
+  }
+
+  .tea__saucer,
+  .tea__saucer-ring,
+  .tea__saucer-inner,
+  .tea__scallop,
+  .tea__cup,
+  .key {
+    opacity: 1;
+    transform: none;
+  }
+
+  .key__pivot {
+    transform: rotate(0deg);
+  }
+
+  .epilogue {
+    opacity: 1;
+    transform: none;
+  }
+}
